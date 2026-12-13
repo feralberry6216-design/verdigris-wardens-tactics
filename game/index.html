@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdigris Wardens — clockwork-garden tactics</title>
+<meta name="description" content="A turn-based tactics game: five wardens defend a clockwork garden across three missions. Move ranges, attack forecasts, terrain, abilities and a utility-driven enemy AI.">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true">❦</span>
+      <div>
+        <h1>Verdigris Wardens</h1>
+        <p id="mission-line">Clockwork-garden tactics</p>
+      </div>
+    </div>
+    <div id="objective" role="status"></div>
+    <div id="top-actions">
+      <button id="btn-help" type="button" title="Help (H)">? Help</button>
+      <button id="btn-sound" type="button" title="Sound (M)">♪ Sound</button>
+      <button id="btn-restart" type="button" title="Restart mission">↺ Restart</button>
+    </div>
+  </header>
+
+  <section id="turnstrip-wrap" aria-label="Turn order">
+    <span id="turnstrip-label">Turn order</span>
+    <div id="turnstrip"></div>
+    <span id="round-label"></span>
+  </section>
+
+  <main id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="840" height="630"
+        aria-label="Battle grid. Click a blue square to move, click a ringed enemy to preview an attack. Arrow keys move the cursor, Enter confirms."></canvas>
+      <div id="overlay" hidden></div>
+      <div id="banner" hidden></div>
+    </div>
+
+    <aside id="sidebar">
+      <section id="unit-card" class="panel"></section>
+      <section id="forecast" class="panel" hidden></section>
+      <section id="actions" class="panel"></section>
+      <section id="terrain-info" class="panel"></section>
+      <section id="log-panel" class="panel">
+        <h2>Battle log</h2>
+        <ol id="log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="hintbar">
+    <span><b>Click</b> blue square: move</span>
+    <span><b>Click</b> ringed foe: forecast, again: strike</span>
+    <span><b>1</b> attack · <b>2</b> ability · <b>Space</b> wait</span>
+    <span><b>U</b> undo move · <b>Arrows+Enter</b> keyboard</span>
+    <span><b>H</b> help · <b>M</b> mute</span>
+  </footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
